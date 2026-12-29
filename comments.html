@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Comments</title>
+</head>
+<body>
+
+    <h2>Comments Section</h2>
+
+    <p>Welcome! Share your thoughts below.</p>
+
+    <form method="POST" action="/comments">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <textarea
+            name="content"
+            placeholder="Write your comment..."
+            required
+        ></textarea>
+
+        <br><br>
+
+        <button type="submit">Submit Comment</button>
+    </form>
+
+    <hr>
+
+    <h3>All Comments</h3>
+
+    {% for comment in comments %}
+        <p>
+            <strong>{{ comment['username'] }}</strong>:
+            {{ comment['content'] }}
+        </p>
+    {% else %}
+        <p>No comments yet.</p>
+    {% endfor %}
+
+    <br>
+    <a href="/">Back to Home</a>
+    <br>
+    <a href="/logout">Logout</a>
+
+</body>
+</html>
